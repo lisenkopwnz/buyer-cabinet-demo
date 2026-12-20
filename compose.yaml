@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:15.7
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
       POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
@@ -14,7 +14,10 @@ services:
       retries: 10
 
   backend:
-    build: .
+    build:
+      context: .
+      args:
+        PYTHON_BASE_IMAGE: ${BACKEND_BASE_IMAGE:-python:3.13-slim}
     environment:
       POSTGRES_HOST: db
       POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
@@ -23,10 +26,6 @@ services:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
       DJANGO_DEBUG: "0"
-    command: >-
-      sh -c "python manage.py migrate --noinput &&
-             python manage.py collectstatic --noinput &&
-             gunicorn buyer_cabinet.wsgi:application --bind 0.0.0.0:8000"
     depends_on:
       db:
         condition: service_healthy

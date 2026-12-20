@@ -132,6 +132,7 @@ class OfferItem(models.Model):
         validators=[MinValueValidator(Decimal("0.01"))],
     )
     shipping_eta = models.CharField("Срок отгрузки", max_length=255, blank=True)
+    is_demo_completion = models.BooleanField("Дополнение для финального демо", default=False)
 
     class Meta:
         verbose_name = "Предложение по позиции"

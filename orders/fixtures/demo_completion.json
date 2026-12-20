@@ -1,0 +1,22 @@
+[
+  {
+    "model": "orders.product",
+    "pk": 10,
+    "fields": {
+      "name": "Тройник ПВХ для наружной канализации DN160/110, 45°",
+      "sku": "DEMO-010",
+      "supplier_name": ""
+    }
+  },
+  {
+    "model": "orders.offeritem",
+    "pk": 10,
+    "fields": {
+      "order_item": 10,
+      "product": 10,
+      "unit_price": "750.00",
+      "shipping_eta": "5-7 рабочих дней после оплаты",
+      "is_demo_completion": true
+    }
+  }
+]
